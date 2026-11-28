@@ -1,4 +1,4 @@
-# CopyRight © 2021-08 - 2026-05 Alex Chen. Library Language - CoffeeScript Ver 1.7.1
+# CopyRight © 2021-08 - 2026-11 Alex Chen. Library Language - CoffeeScript Ver 1.7.2
 # Work Environment CoffeeScript only
 
 $ = (target) -> 
@@ -109,19 +109,26 @@ $ = (target) ->
         self
 
     self.getDomStyles = (conditionProps) -> # 更新方法 2021/10/26
+        
         cssProperty = {}
+        
         if typeof conditionProps isnt 'object' 
+            
             $.console 'error', 'Parameter must use array.'
-            return 
-        else
-            if conditionProps.length is 0
-                $.console 'error', 'Parameter must use array,and css property must in array with string.'
-                return
-            else
-                $.each conditionProps, (item) -> 
-                    cssProperty[item] = getComputedStyle self.getPropertyValue item
-                    return
-                cssProperty
+            
+            return
+
+        if conditionProps.length is 0
+
+            $.console 'error', 'Parameter must use array,and css property must in array with string.'
+            
+            return
+        
+        $.each conditionProps, (item) -> 
+            cssProperty[item] = getComputedStyle self.getPropertyValue item
+            return
+
+        cssProperty
 
     self.getDomPos = () -> ({ # 更新方法 2022/03/23
         x: self.props 'offsetLeft'
@@ -178,32 +185,45 @@ $ = (target) ->
         return
 
     self.useWillMount = (willMountCallBack) -> # 更新方法 2022/03/19
+        
         if typeof self is 'object'
+            
             if $.typeOf self, 'HTMLDocument'
+                
                 self.listener 'readystatechange', ({ target }) -> 
                     target.readyState is 'interactive' and willMountCallBack.call willMountCallBack, target
                     return
+                
                 return
-            else
-                $.console 'error', 'UseWillMount hook just use when selector document.'
-                return
-        else
+
             $.console 'error', 'UseWillMount hook just use when selector document.'
+            
             return
+        
+        $.console 'error', 'UseWillMount hook just use when selector document.'
+
+        return
+        
     
     self.useMounted = (useMountedCallBack) -> # 更新方法 2022/03/19
+        
         if typeof self is 'object'
+        
             if $.typeOf self, 'HTMLDocument'
+                
                 self.listener 'readystatechange', ({ target }) -> 
                     target.readyState is 'complete' and useMountedCallBack.call useMountedCallBack, target
                     return
+                
                 return
-            else
-                $.console 'error', 'UseMounted Hook just use when selector document.'
-                return
-        else
+            
             $.console 'error', 'UseMounted Hook just use when selector document.'
+            
             return
+
+        $.console 'error', 'UseMounted Hook just use when selector document.'
+
+        return
     
     self
 
@@ -582,8 +602,8 @@ class FetchClass # 更新 FetchClass 類封裝方法內容 2022/03/24
         settingParams.useFormData = !!useFormData
 
         if routeParams
-            [keyName] = $.objDetails routeParams, 'keys'
-            settingParams.url = "#{settingParams.url}/#{routeParams[keyName]}"
+            keyNames = $.objDetails routeParams, 'keys'
+            settingParams.url = "#{settingParams.url}/#{$.maps(keyNames, (keyName) -> routeParams[keyName]).join '/'}"
 
         if queryParams # 更新方法 2022/11/21
             querys = ($.maps Object.entries(queryParams),([key,value]) => "#{key}=#{value}").join '&'
@@ -874,7 +894,9 @@ String.prototype.appendDirection = (direction,pos,txt) -> this[if direction is '
 String.prototype.range = (startPos,endPos) -> this.toString().slice(startPos,endPos) # 更新方法 2022/11/21
 
 String.prototype.format = (formatStr, values...) -> # 更新方法 2022/06/24
+  
   if $.typeOf formatStr, 'String' and $.includes formatStr, '{' and $.includes formatStr, '}'
+    
     if formatStr.split('{').join('').split('}').length - 1 is values.length
       formatStrTemp = formatStr
 
@@ -884,12 +906,16 @@ String.prototype.format = (formatStr, values...) -> # 更新方法 2022/06/24
         formatStrTemp = formatStrTemp.replace(replaceKey, replaceValue)
         formatStrTemp
       ).range(valuesTemp.length - 1, valuesTemp.length).join ''
+      
+      return returnReplaceDoneStr
+    
+    $.console 'error', "Can't not find else aguments."
 
-      returnReplaceDoneStr
-    else
-      $.console 'error', "Can't not find else aguments."
-  else
-    $.console 'error', 'First paramter must use type string,if use string must like this ex：abc {0} efg {1}.'
+    return
+  
+  $.console 'error', 'First paramter must use type string,if use string must like this ex：abc {0} efg {1}.'
+
+  undefined
 
 String.toChartCode = (str) -> 
     $.createArray({ type: 'fake', item: { random: str.length } }, (index) -> 
@@ -933,11 +959,11 @@ Date.formatCountingTime = ({ formatTimesTemp, formatType }) ->
 Date.prototype.getLocalTimeZone = () -> Math.abs this.getTimezoneOffset() / 60 # 更新方法 2023/02/07
 
 Date.prototype.toOptionTimeZoneForISO = (timeZone) -> # 更新方法 2021/03/23
-  if timeZone 
-    new Date +this + (timeZone * 60 * 60 * 1000).toISOString() 
-  else
-    $.console('error', 'Lost one parameter in function.')
-    return
+  if timeZone
+    return new Date +this + (timeZone * 60 * 60 * 1000).toISOString() 
+
+  $.console('error', 'Lost one parameter in function.')
+  return
 
 Array.prototype.append = (item) -> this.push(item) # 更新方法 2021/03/23
 
