@@ -31,7 +31,7 @@
 |個人開發函式庫<br>(Npm Pack Version)|self-libraries|1.7.2|2026-11-28|[前往畫面](https://github.com/dreamct25/self-libraries)
 |個人履歷|resume_new|3.4.0|2026-06-24|[前往畫面](https://dreamct25.github.io/resume_new)
 |聊天機器人|robot-talk|1.0.0|2026-09-04|[前往畫面](https://dreamct25.github.io/robot-talk)
-|簡易語系轉換工具|simple-translate|1.0.0|2026-02-10|[前往畫面](https://dreamct25.github.io/simple-translate)
+|簡易語系轉換工具|simple-translate|1.1.0|2026-12-31|[前往畫面](https://dreamct25.github.io/simple-translate)
 |占星小站|stars<br>(PWA)|3.0.3|2026-10-17|[前往畫面](https://dreamct25.github.io/stars)
 |Store|store|3.0.1|2026-06-16|[前往畫面](https://dreamct25.github.io/store)
 |影音小站|videos|3.0.2|2022-11-08|[前往畫面](https://dreamct25.github.io/videos)
